@@ -1,0 +1,54 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Copy this file to application.properties and fill in YOUR actual values.
+# NEVER commit application.properties to git.
+# ─────────────────────────────────────────────────────────────────────────────
+
+server.port=8080
+
+# ── MongoDB Atlas ─────────────────────────────────────────────────────────────
+# Create a free cluster at https://cloud.mongodb.com
+# Replace <username>, <password>, <cluster-url>, and <dbname> below.
+spring.data.mongodb.uri=mongodb+srv://<username>:<password>@<cluster-url>/<dbname>?retryWrites=true&w=majority
+spring.data.mongodb.auto-index-creation=true
+
+# ── Jackson (keep as-is) ──────────────────────────────────────────────────────
+spring.jackson.property-naming-strategy=SNAKE_CASE
+spring.jackson.serialization.write-dates-as-timestamps=false
+
+# ── JWT ───────────────────────────────────────────────────────────────────────
+# Generate a strong Base64 secret: https://generate.plus/en/base64
+# Must be at least 64 characters long.
+app.jwt.secret=REPLACE_WITH_YOUR_BASE64_SECRET_MIN_64_CHARS
+app.jwt.expiration-ms=604800000
+
+# ── Gmail SMTP ────────────────────────────────────────────────────────────────
+# Use a Gmail App Password (NOT your real Gmail password).
+# Enable 2FA → https://myaccount.google.com/security → App Passwords
+spring.mail.host=smtp.gmail.com
+spring.mail.port=587
+spring.mail.username=your-gmail@gmail.com
+spring.mail.password=xxxx xxxx xxxx xxxx
+spring.mail.properties.mail.smtp.auth=true
+spring.mail.properties.mail.smtp.starttls.enable=true
+spring.mail.properties.mail.smtp.starttls.required=true
+
+# ── Razorpay ─────────────────────────────────────────────────────────────────
+# Get test keys from https://dashboard.razorpay.com → Settings → API Keys
+app.razorpay.key-id=rzp_test_XXXXXXXXXXXXX
+app.razorpay.key-secret=XXXXXXXXXXXXXXXXXXXXXXXXXX
+
+# ── Pricing (INR, in Rupees) ──────────────────────────────────────────────────
+app.pricing.1h=50
+app.pricing.2h=90
+app.pricing.4h=160
+app.pricing.8h=280
+app.pricing.24h=600
+app.penalty.per-hour=30
+
+# ── CORS ─────────────────────────────────────────────────────────────────────
+# Add your frontend URL(s) here (comma-separated, no trailing slashes)
+app.cors.origins=http://localhost:3000,http://localhost:5173
+
+# ── Logging ───────────────────────────────────────────────────────────────────
+logging.level.com.tuckit=INFO
+logging.level.org.springframework.security=WARN

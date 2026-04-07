@@ -1,0 +1,42 @@
+# ── Compiled output ────────────────────────────────────────────
+target/
+*.class
+*.jar
+*.war
+
+# ── Maven wrapper ───────────────────────────────────────────────
+.mvn/
+!.mvn/wrapper/maven-wrapper.jar
+
+# ── IDE / editor ────────────────────────────────────────────────
+.idea/
+*.iml
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ── Secrets (NEVER commit these) ────────────────────────────────
+backend/src/main/resources/application.properties
+apis.txt
+*.env
+.env
+.env.local
+.env.production
+
+# ── Node / frontend ─────────────────────────────────────────────
+client/node_modules/
+client/dist/
+client/.vite/
+
+# ── OS files ────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Logs ────────────────────────────────────────────────────────
+*.log
+logs/
+hs_err_pid*.log
